@@ -60,8 +60,14 @@
             render(time);
         }
 
+        // The visitor can stop the animation with a button in the footer;
+        // the choice is remembered for the next visit.
+        var STORE_KEY = 'backdrop-paused';
+        var paused = false;
+        try { paused = window.localStorage.getItem(STORE_KEY) === '1'; } catch (e) { /* storage blocked */ }
+
         function start() {
-            if (!frameId && !reduceMotion && !document.hidden) frameId = window.requestAnimationFrame(loop);
+            if (!frameId && !reduceMotion && !paused && !document.hidden) frameId = window.requestAnimationFrame(loop);
         }
 
         function stop() {
@@ -76,6 +82,24 @@
 
         resize();
         start();
+
+        var footer = document.querySelector('.site-footer');
+        if (footer && !reduceMotion) {
+            var toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'motion-toggle';
+            var label = function () {
+                toggle.textContent = paused ? 'Play background' : 'Pause background';
+            };
+            toggle.addEventListener('click', function () {
+                paused = !paused;
+                try { window.localStorage.setItem(STORE_KEY, paused ? '1' : '0'); } catch (e) { /* storage blocked */ }
+                if (paused) stop(); else start();
+                label();
+            });
+            label();
+            footer.insertBefore(toggle, footer.lastElementChild);
+        }
     })();
 
     if (!('IntersectionObserver' in window)) {
@@ -84,15 +108,12 @@
     }
 
     /* ----- Reveal on scroll -----
-       Targets start hidden via CSS (.js …:not(.is-in):not(.reveal-done)).
-       Each selector gets a small per-row stagger. */
+       Targets start hidden via CSS (.js …:not(.reveal-done)).
+       Items that enter together get a small stagger. */
     var groups = [
-        { selector: '.section > h2', step: 0, perRow: 1 },
-        { selector: '.pillars > li', step: 110, perRow: 4 },
-        { selector: '.stack > li', step: 50, perRow: 5 },
-        { selector: '.cards', step: 0, perRow: 1 },
-        { selector: '.roadmap > li', step: 160, perRow: 4 },
-        { selector: '.projects > li', step: 120, perRow: 2 }
+        { selector: '.section h2', step: 0, perRow: 1 },
+        { selector: '.rows > li', step: 70, perRow: 4 },
+        { selector: '.projects > li', step: 80, perRow: 2 }
     ];
 
     function finish(el) {
@@ -111,16 +132,14 @@
                 revealObserver.unobserve(el);
                 el.classList.add('is-in');
                 var delay = parseFloat(el.style.getPropertyValue('--reveal-delay')) || 0;
-                window.setTimeout(function () { finish(el); }, delay + 1400);
+                window.setTimeout(function () { finish(el); }, delay + 800);
             });
         }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
 
-        document.querySelectorAll('.cards .entry').forEach(function (entry, index) {
-            entry.style.setProperty('--entry-delay', index * 90 + 'ms');
-        });
-
         groups.forEach(function (group) {
-            document.querySelectorAll(group.selector).forEach(function (el, index) {
+            document.querySelectorAll(group.selector).forEach(function (el) {
+                // position among its siblings, so each list starts its own stagger
+                var index = Array.prototype.indexOf.call(el.parentNode.children, el);
                 el.style.setProperty('--reveal-delay', (index % group.perRow) * group.step + 'ms');
                 revealObserver.observe(el);
             });
@@ -130,7 +149,7 @@
     /* ----- Highlight the current section in the navbar -----
        The current section is the last one whose top edge has passed
        just below the sticky header. */
-    var spyOffset = 140;
+    var spyOffset = 120;
     var sections = [];
     document.querySelectorAll('.site-nav a[href^="#"]').forEach(function (link) {
         var section = document.getElementById(link.getAttribute('href').slice(1));
