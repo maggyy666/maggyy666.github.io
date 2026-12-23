@@ -388,6 +388,51 @@ button:focus-visible {
     padding: 0;
 }
 
+/* "What I do" is the one full-width section: its name on top,
+   four columns under it */
+.section-wide {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+}
+
+.section-wide > h2 {
+    position: static;
+}
+
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.pillars li {
+    position: relative;
+    padding-top: 1.25rem;
+}
+
+.pillars li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--text);
+    transform-origin: left;
+}
+
+.pillars h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.pillars p {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
 /* Rows: a label or title, then the content */
 .rows > li {
     display: grid;
@@ -714,6 +759,25 @@ button:focus-visible {
     transform: none;
 }
 
+/* "What I do": the rule draws in, then the text follows */
+.js .pillars > li:not(.reveal-done)::before {
+    transform: scaleX(0);
+    transition: transform 0.6s var(--ease) var(--reveal-delay, 0ms);
+}
+
+.js .pillars > li:not(.reveal-done) > * {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.45s ease, transform 0.45s var(--ease);
+    transition-delay: calc(var(--reveal-delay, 0ms) + 120ms);
+}
+
+.js .pillars > li.is-in::before,
+.js .pillars > li.is-in > * {
+    opacity: 1;
+    transform: none;
+}
+
 /* Section names slide up from behind a mask */
 .js .section h2:not(.reveal-done) .mask > span {
     transform: translateY(115%);
@@ -919,6 +983,10 @@ button:focus-visible {
         position: static;
     }
 
+    .pillars {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     /* no gutter any more, so make room for the line and its stops */
     .track {
         padding-left: 1.75rem;
@@ -990,6 +1058,7 @@ button:focus-visible {
         text-align: left;
     }
 
+    .pillars,
     .projects {
         grid-template-columns: 1fr;
     }
