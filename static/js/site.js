@@ -102,6 +102,18 @@
         }
     })();
 
+    /* ----- Years of experience -----
+       <span data-since="2024-12"> shows the whole years since that month,
+       so the number goes up by itself every year. */
+    document.querySelectorAll('[data-since]').forEach(function (el) {
+        var parts = el.getAttribute('data-since').split('-');
+        var now = new Date();
+        var months = (now.getFullYear() - Number(parts[0])) * 12 + (now.getMonth() + 1 - Number(parts[1]));
+        if (!(months >= 0)) return;
+        var years = Math.floor(months / 12);
+        el.textContent = years >= 1 ? years + ' YOE' : months + (months === 1 ? ' month' : ' months');
+    });
+
     if (!('IntersectionObserver' in window)) {
         root.classList.remove('js');
         return;
@@ -112,6 +124,7 @@
        Items that enter together get a small stagger. */
     var groups = [
         { selector: '.section h2', step: 0, perRow: 1 },
+        { selector: '.pillars > li', step: 90, perRow: 4 },
         { selector: '.rows > li', step: 70, perRow: 4 },
         { selector: '.projects > li', step: 80, perRow: 2 }
     ];
