@@ -3,13 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jakub Czyż — Big Data Engineer | DevOps</title>
-    <meta name="description" content="Jakub Czyż, Big Data Engineer | DevOps at DATABROS, based in Kraków. Airflow, Hive/HDFS, PySpark, ClickHouse on Kubernetes.">
-    <link rel="stylesheet" href="static/css/site.css?v=20261222g">
+    <title>Jakub Czyż · Big Data Engineer | DevOps</title>
+    <meta name="description" content="Jakub Czyż, Big Data Engineer | DevOps at DATABROS. Big data pipelines on Airflow, Hive, HDFS and PySpark, ClickHouse on Kubernetes, n8n automation. Based in Kraków.">
+    <link rel="canonical" href="https://maggyy666.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://maggyy666.github.io/">
+    <meta property="og:title" content="Jakub Czyż · Big Data Engineer | DevOps">
+    <meta property="og:description" content="Big data pipelines on Airflow, Hive, HDFS and PySpark, ClickHouse on Kubernetes, n8n automation.">
+    <meta property="og:image" content="https://maggyy666.github.io/static/Images/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jakub Czyż, Big Data Engineer | DevOps">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/static/fonts/plex/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/plex/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="static/css/site.css?v=20261223b">
     <script>document.documentElement.classList.add('js');</script>
-    <script src="static/js/site.js?v=20261222g" defer onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="static/js/site.js?v=20261223b" defer onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="bar">
             <nav class="site-nav" aria-label="Sections">
@@ -24,146 +40,172 @@
     </header>
 
     <div class="page">
-        <main>
+        <main id="main">
             <section class="hero">
                 <div>
                     <h1><span class="mask"><span>Jakub</span></span> <span class="mask"><span>Czyż</span></span></h1>
                     <p class="role">Big Data Engineer <span>|</span> DevOps</p>
-                    <p class="lead">I keep large-scale data pipelines and the platform behind them running at DATABROS. Based in Kraków.</p>
-                    <div class="actions">
-                        <a class="btn btn-primary" href="#projects">View projects</a>
-                        <a class="btn" href="https://github.com/maggyy666">GitHub</a>
-                    </div>
+                    <p class="lead">I maintain big data pipelines at DATABROS and deploy ClickHouse on Kubernetes. Based in Kraków.</p>
+                    <p class="hero-links">
+                        <a href="#projects">View projects<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5v9M2.5 7 6 10.5 9.5 7"/></svg></a>
+                        <a href="https://github.com/maggyy666">GitHub<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5 9.5 2.5M4 2.5h5.5V8"/></svg></a>
+                    </p>
                 </div>
-                <div class="avatar"><img src="static/Images/kotek.jpg" alt="Ginger cat in a winter coat"></div>
+                <div class="avatar"><img src="static/Images/kotek.jpg" alt="Ginger cat in a winter coat" width="564" height="562" fetchpriority="high"></div>
             </section>
 
-            <section class="section" id="about">
+            <section class="section section-wide" id="about">
                 <h2><span class="mask"><span>What I do</span></span></h2>
                 <ul class="plain-list pillars">
                     <li>
                         <h3>Big data pipelines</h3>
-                        <p>Maintaining big data pipelines built on Airflow, Hive/HDFS and PySpark.</p>
+                        <p>I maintain big data pipelines: Airflow schedules the jobs, Hive and HDFS store the data, PySpark processes it.</p>
                     </li>
                     <li>
-                        <h3>Onboarding data sources</h3>
-                        <p>Analyzing new datasets, designing ingestion flows and landing the data clean, validated and ready for downstream consumers.</p>
+                        <h3>New data sources</h3>
+                        <p>When a new source comes in, I analyze the dataset, design the ingestion flow and validate the data before other teams use it. I work directly with the data providers.</p>
                     </li>
                     <li>
                         <h3>ClickHouse on Kubernetes</h3>
-                        <p>Deploying and running ClickHouse instances on Kubernetes.</p>
+                        <p>I deploy ClickHouse instances on Kubernetes.</p>
                     </li>
                     <li>
-                        <h3>Automation with n8n and local LLMs</h3>
-                        <p>Implementing n8n solutions hosted on-prem and backed by a locally run LLM.</p>
+                        <h3>Automation with n8n</h3>
+                        <p>I set up n8n on-prem and build workflows on it that call a locally hosted LLM.</p>
                     </li>
                 </ul>
             </section>
 
             <section class="section" id="stack">
                 <h2><span class="mask"><span>Stack</span></span></h2>
-                <ul class="plain-list stack">
-                    <li><img src="static/Images/SVG/python.svg" alt="">Python</li>
-                    <li><img src="static/Images/SVG/spark.svg" alt="">Spark, PySpark</li>
-                    <li><img src="static/Images/SVG/hadoop.svg" alt="">HDFS</li>
-                    <li><img src="static/Images/SVG/hive.svg" alt="">Hive</li>
-                    <li><img src="static/Images/SVG/kubernetes.svg" alt="">Kubernetes</li>
-                    <li><img src="static/Images/SVG/docker.svg" alt="">Docker</li>
-                    <li><img src="static/Images/SVG/jenkins.svg" alt="">Jenkins</li>
-                    <li><img src="static/Images/SVG/airflow.svg" alt="">Airflow</li>
-                    <li><img src="static/Images/SVG/s3.svg" alt="">S3</li>
-                    <li><img src="static/Images/SVG/clickhouse.svg" alt="">ClickHouse</li>
+                <ul class="plain-list rows">
+                    <li>
+                        <h3 class="row-label">Processing</h3>
+                        <ul class="plain-list tools">
+                            <li><img src="static/Images/SVG/python.svg" alt="" width="20" height="20">Python</li>
+                            <li><img src="static/Images/SVG/spark.svg" alt="" width="20" height="20">Spark, PySpark</li>
+                            <li><img src="static/Images/SVG/hive.svg" alt="" width="20" height="20">Hive</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <h3 class="row-label">Storage</h3>
+                        <ul class="plain-list tools">
+                            <li><img src="static/Images/SVG/hadoop.svg" alt="" width="20" height="20">HDFS</li>
+                            <li><img src="static/Images/SVG/s3.svg" alt="" width="20" height="20">S3</li>
+                            <li><img src="static/Images/SVG/clickhouse.svg" alt="" width="20" height="20">ClickHouse</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <h3 class="row-label">Orchestration, CI</h3>
+                        <ul class="plain-list tools">
+                            <li><img src="static/Images/SVG/airflow.svg" alt="" width="20" height="20">Airflow</li>
+                            <li><img src="static/Images/SVG/jenkins.svg" alt="" width="20" height="20">Jenkins</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <h3 class="row-label">Platform</h3>
+                        <ul class="plain-list tools">
+                            <li><img src="static/Images/SVG/kubernetes.svg" alt="" width="20" height="20">Kubernetes</li>
+                            <li><img src="static/Images/SVG/docker.svg" alt="" width="20" height="20">Docker</li>
+                        </ul>
+                    </li>
                 </ul>
             </section>
 
             <section class="section" id="background">
                 <h2><span class="mask"><span>Background</span></span></h2>
-                <div class="cards">
-                    <div class="card card-experience">
-                        <h3>Experience</h3>
+                <ul class="plain-list rows">
+                    <li>
+                        <h3 class="row-label">Experience</h3>
                         <div class="entry">
-                            <img class="entry-logo" src="static/Images/logos/databros.png" alt="DATABROS logo" width="56" height="56">
+                            <img class="entry-logo" src="static/Images/logos/databros.png" alt="" width="48" height="48">
                             <div>
                                 <h4>Big Data Engineer | DevOps</h4>
-                                <p>DATABROS</p>
-                                <p class="meta">2 YOE · Warsaw, Remote</p>
+                                <p>DATABROS · Warsaw, Remote</p>
                             </div>
+                            <!-- The number of years is counted from data-since by site.js. -->
+                            <p class="entry-date">Dec 2024 – present · <span data-since="2024-12">2 YOE</span></p>
                         </div>
-                    </div>
-
-                    <div class="card card-certs">
-                        <h3>Certifications</h3>
-                        <!-- To add another certificate (e.g. CKA), copy the .entry block below. -->
+                    </li>
+                    <li>
+                        <h3 class="row-label">Certifications</h3>
+                        <!-- To add another certificate (e.g. CKA), copy the .entry block below
+                             and paste it right after this one. -->
                         <div class="entry">
-                            <img class="entry-logo" src="static/Images/logos/ckad.png" alt="CKAD badge" width="56" height="56">
+                            <img class="entry-logo" src="static/Images/logos/ckad.png" alt="" width="48" height="48">
                             <div>
                                 <h4>CKAD: Certified Kubernetes Application Developer</h4>
-                                <p>The Linux Foundation · June 2026</p>
-                                <p class="meta">ID LF-71w9x6tbpf · <a href="https://www.credly.com/badges/76537532-340b-4d72-8228-3c8910611803/public_url">Verify on Credly</a></p>
+                                <p>The Linux Foundation</p>
+                                <p class="meta">ID <span class="mono">LF-71w9x6tbpf</span> · <a href="https://www.credly.com/badges/76537532-340b-4d72-8228-3c8910611803/public_url">Verify on Credly</a></p>
                             </div>
+                            <p class="entry-date">Jun 2026</p>
                         </div>
-                    </div>
-
-                    <div class="card card-edu">
-                        <h3>Education</h3>
+                    </li>
+                    <li>
+                        <h3 class="row-label">Education</h3>
                         <div class="entry">
-                            <img class="entry-logo" src="static/Images/logos/pk.png" alt="Cracow University of Technology logo" width="56" height="56">
+                            <img class="entry-logo" src="static/Images/logos/pk.png" alt="" width="48" height="48">
                             <div>
                                 <h4>MSc, Computer Science (Data Science)</h4>
                                 <p>Cracow University of Technology</p>
-                                <p class="meta">Mar 2025 – Sep 2026</p>
                             </div>
+                            <p class="entry-date">Mar 2025 – Sep 2026</p>
                         </div>
-                    </div>
-
-                    <!-- Second education entry: sits in the row next to Certifications.
-                         Its heading is an invisible spacer so the entry lines up with the one on the left. -->
-                    <div class="card card-edu-more">
-                        <h3 aria-hidden="true">Education</h3>
                         <div class="entry">
-                            <img class="entry-logo" src="static/Images/logos/po.png" alt="Opole University of Technology logo" width="56" height="56">
+                            <img class="entry-logo" src="static/Images/logos/po.png" alt="" width="48" height="48">
                             <div>
                                 <h4>BEng, Computer Science</h4>
                                 <p>Opole University of Technology</p>
-                                <p class="meta">Oct 2021 – Feb 2025</p>
                             </div>
+                            <p class="entry-date">Oct 2021 – Feb 2025</p>
                         </div>
-                    </div>
-                </div>
+                    </li>
+                </ul>
             </section>
 
             <section class="section" id="next">
                 <h2><span class="mask"><span>What's next</span></span></h2>
-                <ol class="plain-list roadmap">
-                    <li>
-                        <p class="roadmap-kind">Certification</p>
-                        <h3>CKA</h3>
-                        <p>Certified Kubernetes Administrator. The next exam on my list.</p>
+                <ol class="plain-list rows track">
+                    <li class="is-next">
+                        <div>
+                            <h3>CKA</h3>
+                            <p class="row-kind">Certification</p>
+                        </div>
+                        <p>Certified Kubernetes Administrator. The next exam I plan to take.</p>
                     </li>
                     <li>
-                        <p class="roadmap-kind">Certification</p>
-                        <h3>CKS</h3>
-                        <p>Certified Kubernetes Security Specialist. A possible follow-up to CKA.</p>
+                        <div>
+                            <h3>CKS</h3>
+                            <p class="row-kind">Certification</p>
+                        </div>
+                        <p>Certified Kubernetes Security Specialist. Maybe after that; it requires CKA first.</p>
                     </li>
                     <li>
-                        <p class="roadmap-kind">Focus area</p>
-                        <h3>GitOps</h3>
-                        <p>A deeper dive into GitOps.</p>
+                        <div>
+                            <h3>GitOps</h3>
+                            <p class="row-kind">Focus area</p>
+                        </div>
+                        <p>Going deeper into GitOps as the way to manage Kubernetes deployments.</p>
                     </li>
                     <li>
-                        <p class="roadmap-kind">Focus area</p>
-                        <h3>Security</h3>
-                        <p>Broadening my security skills and building secure solutions.</p>
+                        <div>
+                            <h3>Security</h3>
+                            <p class="row-kind">Focus area</p>
+                        </div>
+                        <p>Widening my security skills and learning to build secure systems.</p>
                     </li>
                 </ol>
             </section>
 
             <section class="section" id="projects">
-                <h2><span class="mask"><span>Projects</span></span></h2>
+                <div class="section-head">
+                    <h2><span class="mask"><span>Earlier projects</span></span></h2>
+                    <p class="section-note">From 2024 and before.</p>
+                </div>
                 <ul class="plain-list projects">
                     <li class="project">
                         <a href="Articles/DS-Salary-Analysis.html">
-                            <div class="thumb-wrap"><img class="thumb" src="static/Images/thumbs/ds-salary.png" alt="" loading="lazy"></div>
+                            <div class="thumb-wrap"><img class="thumb" src="static/Images/thumbs/ds-salary.png" alt="" width="800" height="368" loading="lazy"></div>
                             <div class="project-body">
                                 <h3>Data Science Salaries Analysis</h3>
                                 <p>Desktop app for exploring data science salaries by job title, experience level and location.</p>
@@ -178,10 +220,10 @@
                     </li>
                     <li class="project">
                         <a href="Articles/GoodFoodMVC.html">
-                            <div class="thumb-wrap"><img class="thumb" src="static/Images/thumbs/goodfood.png" alt="" loading="lazy"></div>
+                            <div class="thumb-wrap"><img class="thumb" src="static/Images/thumbs/goodfood.png" alt="" width="800" height="398" loading="lazy"></div>
                             <div class="project-body">
                                 <h3>GoodFoodMVC</h3>
-                                <p>Recipe app with adding, editing and deleting recipes, and login-restricted features.</p>
+                                <p>Recipe web app. Users register and log in to add, edit and delete recipes.</p>
                                 <ul class="plain-list tags">
                                     <li>ASP.NET MVC</li>
                                     <li>MongoDB</li>
@@ -193,10 +235,10 @@
                     </li>
                     <li class="project">
                         <a href="Articles/MLVehiclePriceAdvisor.html">
-                            <div class="thumb-wrap"><img class="thumb thumb-contain" src="static/Images/random-forest.png" alt="" loading="lazy"></div>
+                            <div class="thumb-wrap"><img class="thumb thumb-contain" src="static/Images/random-forest.png" alt="" width="613" height="407" loading="lazy"></div>
                             <div class="project-body">
                                 <h3>MLVehiclePriceAdvisor</h3>
-                                <p>Scraper for OTOMOTO vehicle listings and a random forest model that predicts a price from a vehicle's features.</p>
+                                <p>Scraper for OTOMOTO car listings, plus a random forest model that predicts a vehicle's price from its features.</p>
                                 <ul class="plain-list tags">
                                     <li>Python</li>
                                     <li>Selenium</li>
@@ -208,15 +250,15 @@
                     </li>
                     <li class="project">
                         <a href="Articles/Rail-Journey-PlannerWPF.html">
-                            <div class="thumb-wrap"><img class="thumb" src="static/Images/PKP-ICAA/PKP-ICAA.png" alt="" loading="lazy"></div>
+                            <div class="thumb-wrap"><img class="thumb" src="static/Images/PKP-ICAA/PKP-ICAA.png" alt="" width="1126" height="625" loading="lazy"></div>
                             <div class="project-body">
                                 <h3>PKP-ICAA-WPF</h3>
-                                <p>Railway ticket booking app: search train routes, view ticket prices and book tickets.</p>
+                                <p>Desktop app for booking train tickets between cities, with discounts, booking history and user profiles.</p>
                                 <ul class="plain-list tags">
                                     <li>C#</li>
                                     <li>WPF</li>
                                     <li>XAML</li>
-                                    <li>JSON</li>
+                                    <li>SQLite</li>
                                 </ul>
                             </div>
                         </a>
